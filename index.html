@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>माझी रखुमाई ❤️</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ffe3ec 0%, #ffb3c6 100%);
+            color: #4a0010;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+            text-align: center;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(228, 55, 113, 0.2);
+            max-width: 500px;
+            width: 100%;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            color: #d90429;
+        }
+
+        .nickname {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #8338ec;
+            margin: 15px 0;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 177.77%; /* 9:16 Aspect Ratio for Shorts */
+            height: 0;
+            overflow: hidden;
+            max-width: 100%;
+            background: #000;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            position: relative;
+            height: 50px;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        #yesBtn {
+            background-color: #2ec4b6;
+            color: white;
+            box-shadow: 0 4px 10px rgba(46, 196, 182, 0.4);
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.1);
+            background-color: #20a497;
+        }
+
+        #noBtn {
+            background-color: #e63946;
+            color: white;
+            position: absolute;
+            right: 50px;
+            box-shadow: 0 4px 10px rgba(230, 57, 70, 0.4);
+        }
+
+        .success-message {
+            display: none;
+            font-size: 1.5rem;
+            color: #2ec4b6;
+            font-weight: bold;
+            margin-top: 20px;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>I am So Sorry... 🥺</h1>
+        <div class="nickname">माझी रखुमाई ❤️</div>
+        
+        <p>
+            फोनवर बोलता बोलता कधी डोळा लागला समजलंच नाही... 
+            तुझा आवाज ऐकत झोपायला खूप छान वाटतं, पण तुला ताटकळत ठेवलं म्हणून आय एम रिअली सॉरी! 
+            तुझा राग अगदी साहजिक आहे, पण आता प्लीज मान ना? हे गाणं तुझ्यासाठी:
+        </p>
+
+        <!-- YouTube Short Embedded -->
+        <div class="video-container">
+            <iframe 
+                src="https://www.youtube.com/embed/QQCcvHc0ACs" 
+                title="YouTube video player" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                allowfullscreen>
+            </iframe>
+        </div>
+
+        <p style="font-weight: bold;">आता राग घालवणार का माझा? 👉👈</p>
+
+        <div class="btn-group">
+            <button id="yesBtn" onclick="forgive()">हो, माफ केलं! 🥰</button>
+            <button id="noBtn" onmouseover="moveButton()" onclick="moveButton()">नाही! 😡</button>
+        </div>
+
+        <div class="success-message" id="successSet">
+            थँक्यू माझी रखुमाई! ❤️ आता पटकन कॉल कर, तुझा आवाज ऐकायचा आहे! 📞✨
+        </div>
+    </div>
+
+    <script>
+        function moveButton() {
+            const noBtn = document.getElementById('noBtn');
+            // AI Perfection: Calculates smart bounding box restrictions so the button stays within clickable screen limits but runs away instantly
+            const container = document.querySelector('.btn-group');
+            const containerRect = container.getBoundingClientRect();
+            
+            const maxX = window.innerWidth - noBtn.offsetWidth - 40;
+            const maxY = window.innerHeight - noBtn.offsetHeight - 40;
+
+            // Shift position entirely out of the container to anywhere on screen to prevent accidental clicks
+            noBtn.style.position = 'fixed';
+            
+            const randomX = Math.max(20, Math.floor(Math.random() * maxX));
+            const randomY = Math.max(20, Math.floor(Math.random() * maxY));
+
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+
+        function forgive() {
+            document.getElementById('successSet').style.display = 'block';
+            document.getElementById('noBtn').style.display = 'none';
+            document.getElementById('yesBtn').style.disabled = 'true';
+            
+            // Add a little confetti-like effect in console or just let the glowing text do the work
+            console.log("Mission Accomplished! She smiled.");
+        }
+    </script>
+</body>
+</html>
+
